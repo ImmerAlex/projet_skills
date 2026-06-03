@@ -1,0 +1,5 @@
+# Les skills main.py n'utilisent que la bibliotheque standard (urllib, json, argparse).
+# Aucune dependance d'execution n'est requise.
+
+# Dependances de developpement / tests :
+pytest>=8.0

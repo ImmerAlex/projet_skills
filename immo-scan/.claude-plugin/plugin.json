@@ -1,0 +1,10 @@
+{
+  "name": "immo-scan",
+  "version": "0.1.0",
+  "description": "Analyse rapide d'un bien ou d'une adresse en France : prix au m², risques naturels et technologiques, équipements de proximité, démographie, transports. Aide à la décision d'achat immobilier à partir de sources publiques (BAN, DVF, Géorisques, INSEE).",
+  "author": {
+    "name": "Groupe Projet Skills - IUT NFC"
+  },
+  "license": "MIT",
+  "keywords": ["immobilier", "territoire", "dvf", "georisques", "insee", "ban", "real-estate"]
+}
