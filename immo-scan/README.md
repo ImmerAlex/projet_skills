@@ -55,9 +55,21 @@ immo-scan/
 │   ├── demographie/             # population et profil commune (INSEE)
 │   ├── transport/               # gares et arrêts (OSM)
 │   └── synthese-bien/           # skill pur Markdown : tableau de bord Mermaid
-├── tests/                       # tests unitaires des main.py
+├── agents/                      # couche multi-agents Langchain (voir agents/README.md)
+│   ├── llm.py                   # backend Mistral/Ollama via .env
+│   ├── tools.py                 # outils @tool -> subprocess vers les skills
+│   ├── workers.py               # 5 sous-agents spécialistes (un par axe)
+│   ├── supervisor.py            # agent master (agents-as-tools)
+│   ├── graph.py                 # orchestration StateGraph déterministe
+│   └── run.py                   # CLI : python -m agents.run "<adresse>"
+├── tests/                       # tests unitaires des main.py + tests agents (offline)
 └── requirements.txt
 ```
+
+Deux niveaux d'usage :
+- **Skills seuls** dans Claude Code (empreinte *idle* minimale, cf. ci-dessous) ;
+- **Agents Langchain** (`agents/`) : un master dirige 5 petits agents qui appellent
+  les skills, en mode superviseur ou StateGraph. Détails dans [`agents/README.md`](agents/README.md).
 
 Chaque skill repose sur un `main.py` en Python **standard** (aucune dépendance
 d'exécution), testable seul. `geocode` est la brique transverse : il fournit le

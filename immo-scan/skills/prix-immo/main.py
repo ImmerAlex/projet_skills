@@ -33,7 +33,7 @@ def _telecharger_csv(code_insee, annee):
         return resp.read().decode("utf-8")
 
 
-def prix_commune(code_insee, type_local="Appartement", annee=None):
+def prix_commune(code_insee, type_local="Maison", annee=None):
     """Calcule les statistiques de prix au m2 pour un type de bien."""
     annees = [annee] if annee else ANNEES_PAR_DEFAUT
     contenu = None
@@ -92,7 +92,7 @@ def prix_commune(code_insee, type_local="Appartement", annee=None):
 def main(argv=None):
     parser = argparse.ArgumentParser(description="Prix au m2 d'une commune (DVF).")
     parser.add_argument("--code-insee", required=True, help="Code INSEE (ex: 95127)")
-    parser.add_argument("--type", default="Appartement",
+    parser.add_argument("--type", default="Maison",
                         choices=["Appartement", "Maison"], help="Type de bien")
     parser.add_argument("--annee", help="Annee precise (defaut : la plus recente dispo)")
     args = parser.parse_args(argv)
