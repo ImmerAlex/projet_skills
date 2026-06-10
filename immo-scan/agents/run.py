@@ -15,6 +15,15 @@ import sys
 
 
 def main(argv=None) -> int:
+    # Force la sortie en UTF-8 : sur Windows, stdout/stderr utilisent cp1252 par
+    # défaut et affichent des « � » sur les accents de la synthèse. reconfigure()
+    # existe depuis Python 3.7 ; on garde un try pour les flux non reconfigurables.
+    for flux in (sys.stdout, sys.stderr):
+        try:
+            flux.reconfigure(encoding="utf-8")
+        except (AttributeError, ValueError):
+            pass
+
     parser = argparse.ArgumentParser(
         description="Analyse immobilière multi-agents (Langchain) à partir d'une adresse."
     )

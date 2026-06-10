@@ -11,6 +11,7 @@ Portabilité Windows/Linux :
 from __future__ import annotations
 
 import json
+import os
 import subprocess
 import sys
 from pathlib import Path
@@ -36,12 +37,18 @@ def _run_skill(skill: str, *args: str) -> str:
         return json.dumps({"error": "skill introuvable: {}".format(main_py)})
 
     cmd = [sys.executable, str(main_py), *args]
+    # Force le child Python à émettre de l'UTF-8 : sur Windows son stdout par
+    # défaut est cp1252, ce qui casse le decode UTF-8 du parent dès qu'un skill
+    # sort un accent (JSON ensure_ascii=False). errors="replace" en filet final.
+    env = {**os.environ, "PYTHONUTF8": "1", "PYTHONIOENCODING": "utf-8"}
     try:
         proc = subprocess.run(
             cmd,
             capture_output=True,
             text=True,
             encoding="utf-8",
+            errors="replace",
+            env=env,
             timeout=TIMEOUT_S,
         )
     except subprocess.TimeoutExpired:
