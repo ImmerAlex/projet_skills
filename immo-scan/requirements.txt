@@ -1,5 +1,13 @@
-# Les skills main.py n'utilisent que la bibliotheque standard (urllib, json, argparse).
-# Aucune dependance d'execution n'est requise.
+# --- Skills (couche skills/) ---
+# Les main.py n'utilisent que la bibliotheque standard (urllib, json, argparse).
+# Aucune dependance d'execution n'est requise pour les skills seuls.
 
-# Dependances de developpement / tests :
+# --- Agents Langchain (couche agents/) ---
+langchain>=1.0
+langchain-mistralai>=0.2     # backend Mistral (cloud)
+langchain-ollama>=0.2        # backend Ollama (local)
+langgraph>=0.2               # StateGraph (agents/graph.py)
+python-dotenv>=1.0           # chargement du .env
+
+# --- Developpement / tests ---
 pytest>=8.0
